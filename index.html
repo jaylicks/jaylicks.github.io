@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaylicks — Zaddy J. & Rebel Rose</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=DM+Sans:ital,wght@0,300;0,400;0,700;1,400&display=swap');
+
+  :root {
+    --red: #E8001A;
+    --purple: #7B2FFF;
+    --purple-light: #9D5FFF;
+    --electric-blue: #0066FF;
+    --gold: #FFB800;
+    --hot-pink: #FF2D78;
+    --black: #080808;
+    --off-white: #F5F0E8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── HERO ─────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(123,47,255,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(0,102,255,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse at 60% 80%, rgba(255,184,0,0.08) 0%, transparent 50%),
+      var(--black);
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2rem;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--hot-pink) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .nav-badge {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.75rem;
+    color: var(--gold);
+    background: rgba(255,184,0,0.1);
+    border: 1px solid rgba(255,184,0,0.3);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* HERO CONTENT */
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--electric-blue);
+    letter-spacing: 0.1em;
+    animation: flicker 4s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.4; }
+    97% { opacity: 1; }
+    98% { opacity: 0.6; }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  .hero-title .line1 { color: var(--off-white); display: block; }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--purple), var(--hot-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line3 {
+    display: block;
+    color: var(--gold);
+    -webkit-text-stroke: 1px var(--gold);
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(245,240,232,0.65);
+    max-width: 480px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .hero-sub strong {
+    color: var(--off-white);
+    font-weight: 700;
+  }
+
+  /* HERO CTA */
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    padding: 1rem 2.5rem;
+    background: var(--purple);
+    color: white;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--purple-light);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--purple);
+  }
+
+  .btn-secondary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  /* HERO SCROLL INDICATOR */
+  .hero-scroll {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(245,240,232,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(245,240,232,0.3);
+  }
+
+  /* ─── DIVIDER ───────────────────────────────── */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--electric-blue), var(--gold), var(--hot-pink), var(--red));
+    background-size: 200% 100%;
+    animation: slide 3s linear infinite;
+  }
+
+  @keyframes slide {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+
+  /* ─── ABOUT ─────────────────────────────────── */
+  .about {
+    padding: clamp(4rem, 8vw, 8rem) 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .about-text h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: var(--off-white);
+  }
+
+  .about-text h2 span { color: var(--red); }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong { color: var(--off-white); }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-red { background: rgba(123,47,255,0.15); color: var(--purple-light); border: 1px solid rgba(123,47,255,0.3); }
+  .tag-blue { background: rgba(0,102,255,0.15); color: #4D9FFF; border: 1px solid rgba(0,102,255,0.3); }
+  .tag-gold { background: rgba(255,184,0,0.12); color: var(--gold); border: 1px solid rgba(255,184,0,0.3); }
+  .tag-pink { background: rgba(255,45,120,0.12); color: var(--hot-pink); border: 1px solid rgba(255,45,120,0.3); }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, var(--purple), transparent 40%, var(--electric-blue) 100%);
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .about-visual-inner {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    background: #0d0d0d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .persona-card {
+    width: 100%;
+    padding: 1.2rem;
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--purple);
+  }
+
+  .persona-card:last-child { border-left-color: var(--electric-blue); }
+
+  .persona-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    color: var(--off-white);
+  }
+
+  .persona-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  /* ─── LIVE STREAM SECTION ───────────────────── */
+  .stream-section {
+    padding: clamp(4rem, 8vw, 8rem) 2rem;
+    background: rgba(0,102,255,0.04);
+    border-top: 1px solid rgba(0,102,255,0.15);
+    border-bottom: 1px solid rgba(0,102,255,0.15);
+  }
+
+  .stream-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--electric-blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,102,255,0.3);
+    max-width: 80px;
+  }
+
+  .stream-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .stream-grid { grid-template-columns: 1fr; }
+  }
+
+  .stream-embed {
+    aspect-ratio: 16/9;
+    background: #0d0d0d;
+    border: 1px solid rgba(0,102,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stream-offline {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .stream-offline-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  .stream-offline h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 0.5rem;
+  }
+
+  .stream-offline p {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.25);
+  }
+
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .stream-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .stream-info p {
+    color: rgba(245,240,232,0.6);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .platform-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .platform-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    color: var(--off-white);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .platform-link:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    transform: translateX(4px);
+  }
+
+  .platform-link .platform-name {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .platform-link .platform-handle {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .platform-arrow { color: rgba(245,240,232,0.3); }
+
+  /* ─── OF SECTION ────────────────────────────── */
+  .of-section {
+    padding: clamp(5rem, 10vw, 10rem) 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .of-section::before {
+    content: 'SUBSCRIBE';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(8rem, 25vw, 20rem);
+    color: rgba(232,0,26,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .of-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .of-inner .section-label { justify-content: center; }
+  .of-inner .section-label::after { display: none; }
+
+  .of-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    line-height: 1;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--hot-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 1rem 0;
+  }
+
+  .of-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    color: var(--off-white);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+  }
+
+  .of-copy {
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.6);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .of-perks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    text-align: left;
+  }
+
+  .perk {
+    padding: 1rem;
+    background: rgba(123,47,255,0.06);
+    border-left: 2px solid var(--purple);
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .perk strong { color: var(--off-white); display: block; margin-bottom: 0.2rem; }
+
+  .btn-of {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(135deg, var(--purple), var(--hot-pink));
+    color: white;
+    border: none;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  .btn-of:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(123,47,255,0.4);
+  }
+
+  /* ─── SOCIAL ────────────────────────────────── */
+  .social-section {
+    padding: clamp(3rem, 6vw, 6rem) 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .social-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .social-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--off-white);
+    margin-bottom: 0.25rem;
+  }
+
+  .social-text p {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.4);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  /* ─── FOOTER ────────────────────────────────── */
+  footer {
+    padding: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--purple), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-legal {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MARQUEE ───────────────────────────────── */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: 1.2rem 0;
+    background: var(--purple);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: white;
+    white-space: nowrap;
+  }
+
+  .marquee-track span.dot {
+    color: rgba(255,255,255,0.4);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── UTILITIES ─────────────────────────────── */
+  .text-center { text-align: center; }
+  .mt-1 { margin-top: 1rem; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <nav>
+    <a href="#" class="nav-logo">Jaylicks</a>
+    <span class="nav-badge">✦ 18+ Only ✦</span>
+  </nav>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">✦ Zaddy J. & Rebel Rose ✦ Est. 2024</p>
+    <h1 class="hero-title">
+      <span class="line1">Playful</span>
+      <span class="line2">Chaos</span>
+      <span class="line3">Incoming.</span>
+    </h1>
+    <p class="hero-sub">
+      Two 80s babies. One interracial couple. <strong>Zero apologies.</strong>
+      We do things our way — loud, real, and a little unhinged.
+      Welcome to Haus Jaylicks.
+    </p>
+    <div class="hero-ctas">
+      <a href="#subscribe" class="btn-primary">Join the Fun →</a>
+      <a href="#stream" class="btn-secondary">Watch Us Live</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    scroll to enter our world
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>ZADDY J.</span><span class="dot">✦</span>
+    <span>REBEL ROSE</span><span class="dot">✦</span>
+    <span>HAUS JAYLICKS</span><span class="dot">✦</span>
+    <span>LET THEM COOK</span><span class="dot">✦</span>
+    <span>BAY AREA</span><span class="dot">✦</span>
+    <span>PLAYFUL CHAOS</span><span class="dot">✦</span>
+    <span>ZADDY J.</span><span class="dot">✦</span>
+    <span>REBEL ROSE</span><span class="dot">✦</span>
+    <span>HAUS JAYLICKS</span><span class="dot">✦</span>
+    <span>LET THEM COOK</span><span class="dot">✦</span>
+    <span>BAY AREA</span><span class="dot">✦</span>
+    <span>PLAYFUL CHAOS</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- DIVIDER -->
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-text">
+    <h2>Who's <span>Jaylicks?</span></h2>
+    <p>
+      We're <strong>Zaddy J. and Rebel Rose</strong> — an interracial couple doing things 
+      our way. Grown. Bold. The kind of people who show up in matching outfits 
+      on the train and don't think twice about it.
+    </p>
+    <p>
+      80s babies who never really grew up — in the best way. 
+      We travel, we laugh loud, we cook up content that's <strong>real, hot, and a little chaotic.</strong> 
+      If that sounds like your thing, you're already home.
+    </p>
+    <div class="about-tags">
+      <span class="tag tag-red">🔥 NSFW</span>
+      <span class="tag tag-gold">✨ 80s Babies</span>
+      <span class="tag tag-pink">💋 Interracial Couple</span>
+      <span class="tag tag-red">🎭 Playful Chaos</span>
+    </div>
+  </div>
+
+  <div class="about-visual">
+    <div class="about-visual-inner">
+      <p style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,240,232,0.25); margin-bottom:0.5rem;">The Duo</p>
+      <div class="persona-card">
+        <div class="persona-name">Zaddy J.</div>
+        <div class="persona-desc">Laid back. Stylish. In control. Always has a plan — and a look.</div>
+      </div>
+      <div class="persona-card">
+        <div class="persona-name">Rebel Rose</div>
+        <div class="persona-desc">Bold. Unstoppable. More tattoos than your boyfriend.</div>
+      </div>
+      <p style="font-size:0.7rem; color:rgba(245,240,232,0.15); margin-top:1rem; font-style:italic;">Together we are Jaylicks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"></div>
+
+<!-- STREAM SECTION -->
+<section class="stream-section" id="stream">
+  <div class="stream-inner">
+    <div class="section-label">Live Streams</div>
+    <div class="stream-grid">
+      <div class="stream-embed">
+        <!-- 
+          TO GO LIVE: Replace this placeholder with your Streamate embed code.
+          Example: <iframe src="YOUR_STREAM_URL" ...></iframe>
+        -->
+        <div class="stream-offline">
+          <div class="stream-offline-icon">📺</div>
+          <h3>Currently Offline</h3>
+          <p>Follow us to get notified when we go live</p>
+        </div>
+      </div>
+
+      <div class="stream-info">
+        <h2>Watch <span style="color:var(--red)">Jaylicks</span> Live</h2>
+        <p>
+          When we're on, we're <em>on</em>. Come hang, tip, request, and get into it with us. 
+          Two personalities, one stream, zero filter. Let us cook.
+        </p>
+        <div class="platform-links">
+          <a href="https://chaturbate.com" target="_blank" rel="noopener" class="platform-link">
+            <div>
+              <div class="platform-name">Chaturbate</div>
+              <div class="platform-handle">@jaylicks</div>
+            </div>
+            <span class="platform-arrow">→</span>
+          </a>
+          <a href="https://streamate.com" target="_blank" rel="noopener" class="platform-link">
+            <div>
+              <div class="platform-name">Streamate</div>
+              <div class="platform-handle">@jaylicks</div>
+            </div>
+            <span class="platform-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OF SECTION -->
+<section class="of-section" id="subscribe">
+  <div class="of-inner">
+    <div class="section-label">The Good Stuff</div>
+    <div class="of-headline">Exclusive Content.<br>Every. Single. Day.</div>
+    <div class="of-copy">
+      Photos. Videos. The stuff we can't post anywhere else. 
+      Subscribe and come all the way in — this is where the real Jaylicks lives.
+    </div>
+    <div class="of-perks">
+      <div class="perk">
+        <strong>Daily Photos</strong>
+        Fresh content dropped every day. No reruns.
+      </div>
+      <div class="perk">
+        <strong>Video Clips</strong>
+        New explicit video every other day. Short, hot, worth it.
+      </div>
+      <div class="perk">
+        <strong>DMs Open</strong>
+        Actually talk to us. We actually respond.
+      </div>
+      <div class="perk">
+        <strong>Behind the Scenes</strong>
+        The chaos behind the content. Raw and unfiltered.
+      </div>
+    </div>
+    <a href="https://fanvue.com" target="_blank" rel="noopener" class="btn-of">Subscribe Now →</a>
+    <p style="margin-top:1.5rem; font-size:0.8rem; color:rgba(245,240,232,0.25);">18+ only. Adults only platform.</p>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"></div>
+
+<!-- SOCIAL -->
+<section class="social-section">
+  <div class="social-inner">
+    <div class="social-text">
+      <h3>Find Us Everywhere</h3>
+      <p>Follow for the SFW teaser content. The good stuff is on Fanvue.</p>
+    </div>
+    <div class="social-links">
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link">Instagram</a>
+      <a href="https://x.com" target="_blank" rel="noopener" class="social-link">X / Twitter</a>
+      <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-link">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Jaylicks</a>
+  <span class="footer-copy">© 2026 Jaylicks. All rights reserved.</span>
+  <span class="footer-legal">18+ Adults Only · jaylicks.com</span>
+</footer>
+
+</body>
+</html>
